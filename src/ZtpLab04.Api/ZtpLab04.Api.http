@@ -1,0 +1,53 @@
+@HostAddress = http://localhost:5140
+
+### 1. Native ecCodes Diagnostics & Catalog Summary (Grade 3.0)
+GET {{HostAddress}}/api/diagnostics
+Accept: application/json
+
+### 2. List All Organized Numerical Weather Forecast Runs (GFS & ECMWF IFS, Deterministic & Ensemble — Grade +0.5 OOP)
+GET {{HostAddress}}/api/forecasts
+Accept: application/json
+
+### 3. List All Decoded Prognostic Fields for NOAA GFS (Deterministic)
+GET {{HostAddress}}/api/fields?model=Gfs&category=Deterministic
+Accept: application/json
+
+### 4. List All Decoded Prognostic Fields for ECMWF IFS (Deterministic, CCSDS compressed)
+GET {{HostAddress}}/api/fields?model=EcmwfIfs&category=Deterministic
+Accept: application/json
+
+### 5. Filter Prognostic Fields by Parameter (2m Temperature '2t') Across All Models
+GET {{HostAddress}}/api/fields?shortName=2t
+Accept: application/json
+
+> {%
+    client.global.set("sampleFieldId", response.body[0].fieldId);
+%}
+
+### 6. Get Detailed Metadata for a Single Prognostic Field (Grade 3.0)
+GET {{HostAddress}}/api/fields/{{sampleFieldId}}
+Accept: application/json
+
+### 7. Read Spatial Grid Points (Lat, Lon, Value) from a Prognostic Field over Poland Bounding Box (Grade 3.0)
+GET {{HostAddress}}/api/fields/{{sampleFieldId}}/grid?minLat=49.0&maxLat=55.0&minLon=14.0&maxLon=24.5&maxPoints=50
+Accept: application/json
+
+### 8. Find Nearest Grid Point Forecast Value for Warsaw (52.2297 N, 21.0122 E) via ecCodes Nearest-Neighbour
+GET {{HostAddress}}/api/fields/{{sampleFieldId}}/nearest?latitude=52.2297&longitude=21.0122
+Accept: application/json
+
+### 9. Multi-Model Location Weather Profile for Warsaw (GFS + ECMWF IFS Deterministic)
+GET {{HostAddress}}/api/forecasts/point?latitude=52.2297&longitude=21.0122&stepHours=6
+Accept: application/json
+
+### 10. Ensemble Forecast Bundles (Prognozy Wiązkowe — Grade +0.5): NOAA GEFS 2m Temperature at Warsaw with Threshold >= 273.15 K (0 C)
+GET {{HostAddress}}/api/ensemble/bundles?model=Gfs&shortName=2t&latitude=52.2297&longitude=21.0122&threshold=273.15
+Accept: application/json
+
+### 11. Ensemble Forecast Bundles (Prognozy Wiązkowe — Grade +0.5): ECMWF IFS enfo 2m Temperature & MSL Pressure at Warsaw
+GET {{HostAddress}}/api/ensemble/bundles?model=EcmwfIfs&latitude=52.2297&longitude=21.0122&threshold=275.0
+Accept: application/json
+
+### 12. Inspect Full English Process Execution Logs
+GET {{HostAddress}}/api/diagnostics/logs?limit=100
+Accept: application/json

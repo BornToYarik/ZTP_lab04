@@ -1,0 +1,39 @@
+## Ignore Visual Studio / Rider / .NET temporary files, build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+!native/win-x64/bin/
+!native/linux-x64/bin/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+!logs/
+!logs/process-execution.log
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Ignore raw ecCodes and libaec git source trees and intermediate CMake build dirs
+## (We keep build scripts, Dockerfiles, and compiled runtime binaries/definitions if needed, or document build)
+native/eccodes-src/
+native/libaec-src/
+native/build-*/
+native/win-x64/share/
+native/linux-x64/share/
+native/win-x64/lib/*.a
+native/linux-x64/lib/*.a
+native/win-x64/bin/*.exe
+!native/win-x64/bin/codes_info.exe
+!native/win-x64/bin/grib_ls.exe
+!native/win-x64/bin/grib_dump.exe
+!native/win-x64/bin/grib_get_data.exe
+native/linux-x64/bin/*
+!native/linux-x64/bin/codes_info
+!native/linux-x64/bin/grib_ls
+!native/linux-x64/bin/grib_dump
+!native/linux-x64/bin/grib_get_data
